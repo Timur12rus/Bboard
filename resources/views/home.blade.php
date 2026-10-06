@@ -24,8 +24,10 @@
 <header>
     <a href="{{ route('home') }}" class="logo">{{ config('app.name') }}</a>
     <nav>
+        <a href="{{ route('about') }}">О проекте</a>
         <a href="#">Войти</a>
         <a href="#">Разместить объявление</a>
+
     </nav>
 </header>
 <main>
