@@ -15,40 +15,13 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
+        // 1. Сначала создаем небольшой пул "реальных" пользователей и категорий
+        $users = User::factory(5)->create();            // Всего 5 пользователей
+        $categories = Category::factory(10)->create();  // Всего 10 категорий
 
-        // -------Дерево категорий -------------------------------
-        $electronics = Category::create([
-            'name' => 'Электроника', 'slug' => 'elektronika', 'sort_order' => 1,
-        ]);
-
-        $transport = Category::create([
-            'name' => 'Транспорт', 'slug' => 'transport', 'sort_order' => 2,
-        ]);
-
-        Category::create([
-            'name' => 'Для дома и дачи', 'slug' => 'dom-i-dacha', 'sort_order' => 3,
-        ]);
-
-        // Подкатегории: parent_id указывает на родителя.
-        Category::create([
-            'name' => 'Телефоны', 'slug' => 'telefony', 'sort_order' => 1,
-            'parent_id' => $electronics->id,
-        ]);
-
-        Category::create([
-            'name' => 'Автомобили', 'slug' => 'avtomobili', 'sort_order' => 1,
-            'parent_id' => $transport->id,
-        ]);
-
-        // ----Пользователи и объявления--------------------
-        $users = User::factory()->count(5)->create();
-        $categories = Category::all();
-
-        // recycle(): фабрика не будет плодить новых пользователей
-        // и категории, а возьмет их уже из созданных.
-        Listing::factory()
-            ->count(40)
-            ->recycle([$users, $categories])
+        // 2. Создаем 50 объявлений, но "перерабатываем" (recycle) созданных выше юзеров и категории
+        Listing::factory(30)
+            ->recycle([$users, $categories])  // <-- МАГИЯ ЗДЕСЬ
             ->create();
     }
 }
